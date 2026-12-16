@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: akia-beauty-house
+    runtime: node
+    plan: starter
+    region: frankfurt
+    branch: main
+    buildCommand: npm ci && npm run build && npm run build:api
+    preDeployCommand: npx prisma migrate deploy --schema database/prisma/schema.prisma
+    startCommand: npm run start:api
+    healthCheckPath: /api/health
+    disk:
+      name: product-and-logo-uploads
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
