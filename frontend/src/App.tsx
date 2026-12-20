@@ -646,8 +646,8 @@ function App() {
   return (
     <div className={`site-shell${darkMode ? ' theme-dark' : ''}`}>
       <div className="announcement">
-        <span>{isAmharic ? 'በአዲስ አበባ በጥንቃቄ የተዘጋጀ አቅርቦት' : storefrontSettings.announcement}</span>
-        <span className="announcement-location">ADDIS ABABA · ETHIOPIA</span>
+        <span className="announcement-message">{isAmharic ? 'በአዲስ አበባ በጥንቃቄ የተዘጋጀ አቅርቦት' : '✦ Free Shipping on Orders Over $50  |  Beauty for a More Confident You'}</span>
+        <span className="announcement-location">TRACK ORDER&nbsp; | &nbsp;SUPPORT</span>
       </div>
       {storefrontSettingsError && <p className="storefront-settings-warning" role="status">Store settings are temporarily unavailable. Showing default storefront details.</p>}
       {paymentSuccessNotice && (
@@ -746,11 +746,13 @@ function App() {
         </section>
 
         <div className="service-strip">
-          <span><Sparkles size={16} /> BEAUTY, THOUGHTFULLY CURATED</span>
+          <span><Sparkles size={22} /><span className="service-copy"><strong>Premium Quality</strong><small>Only the best for you</small></span></span>
           <i />
-          <span>THOUGHTFULLY CURATED</span>
+          <span><ShoppingBag size={22} /><span className="service-copy"><strong>Fast &amp; Reliable Delivery</strong><small>Across Ethiopia</small></span></span>
           <i />
-          <span>DELIVERED WITH CARE</span>
+          <span><Check size={22} /><span className="service-copy"><strong>Secure Shopping</strong><small>Shop with confidence</small></span></span>
+          <i />
+          <span><MessageCircle size={22} /><span className="service-copy"><strong>24/7 Support</strong><small>We're here to help</small></span></span>
         </div>
 
         <section className="collection-section section-wrap" id="collection">
