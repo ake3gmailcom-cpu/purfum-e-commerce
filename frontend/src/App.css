@@ -1046,3 +1046,64 @@
   .service-strip .service-copy strong{font-size:10px}
   .service-strip .service-copy small{font-size:9px}
 }
+
+
+/* Clear, high-visibility admin entry in the storefront navbar */
+.site-header .admin-header-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:42px;
+  padding:0 16px;
+  border:1px solid #8d173c;
+  border-radius:24px;
+  background:#8d173c;
+  color:#fff;
+  font-size:11px;
+  line-height:1;
+  font-weight:700;
+  letter-spacing:.35px;
+  white-space:nowrap;
+  box-shadow:0 3px 10px rgba(93,12,42,.14);
+  transition:background .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.site-header .admin-header-button svg{width:17px;height:17px;flex:none;stroke-width:2.2}
+.site-header .admin-header-button:hover{
+  background:#64102e;
+  color:#fff;
+  transform:translateY(-1px);
+  box-shadow:0 5px 14px rgba(93,12,42,.2);
+}
+.site-header .admin-header-button:focus-visible,
+.site-header .mobile-account-link:focus-visible{
+  outline:3px solid #c99a58;
+  outline-offset:3px;
+}
+.site-header .mobile-account-link{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  width:100%;
+  min-height:46px;
+  margin:6px 0;
+  padding:0 16px;
+  border:1px solid #ead3d9;
+  border-radius:12px;
+  background:#8d173c;
+  color:#fff;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.4px;
+  text-align:left;
+}
+@media(max-width:1100px){
+  .site-header{grid-template-columns:minmax(180px,1fr) auto minmax(250px,1fr);gap:12px}
+  .site-header .admin-header-button{min-height:38px;padding:0 11px;font-size:10px;gap:6px}
+  .header-actions{gap:12px}
+}
+@media(max-width:760px){
+  .site-header{grid-template-columns:1fr auto}
+  .site-header .admin-header-button{display:none}
+  .site-header .main-nav .mobile-account-link{display:flex}
+}
