@@ -1171,3 +1171,138 @@
     border-color:#f5d3dc;
   }
 }
+
+
+/* AUREL readability pass — larger admin typography and comfortable controls */
+.admin-panel-dashboard .admin-heading-copy h2{font-size:30px;line-height:1.2}
+.admin-panel-dashboard .admin-heading-copy p{font-size:13px;line-height:1.5}
+.admin-panel-dashboard .admin-user-chip strong{font-size:13px}
+.admin-panel-dashboard .admin-user-chip small{font-size:11px}
+.admin-panel-dashboard .admin-nav-label{font-size:10px;letter-spacing:1.25px}
+.admin-panel-dashboard .admin-tabs button{
+  min-height:48px;font-size:13px;gap:11px;padding:0 13px;
+}
+.admin-panel-dashboard .admin-tabs button svg{width:19px;height:19px}
+.admin-panel-dashboard .admin-nav-count{font-size:11px;min-width:22px;height:22px}
+.admin-panel-dashboard .admin-welcome-row h3{font-size:30px}
+.admin-panel-dashboard .admin-welcome-row p{font-size:13px;line-height:1.55}
+.admin-panel-dashboard .admin-welcome-row .eyebrow{font-size:10px;letter-spacing:1.2px}
+.admin-panel-dashboard .admin-overview-date{font-size:10px}
+.admin-panel-dashboard .admin-kpi-card{min-height:135px;padding:19px}
+.admin-panel-dashboard .admin-kpi-label span{font-size:10px;letter-spacing:.8px}
+.admin-panel-dashboard .admin-kpi-label svg{width:19px;height:19px}
+.admin-panel-dashboard .admin-kpi-card>strong{font-size:clamp(25px,2.3vw,34px)}
+.admin-panel-dashboard .admin-kpi-card>small{font-size:12px;line-height:1.45}
+.admin-panel-dashboard .admin-overview-card{padding:22px}
+.admin-panel-dashboard .admin-overview-card-heading .eyebrow{font-size:9px;letter-spacing:1px}
+.admin-panel-dashboard .admin-overview-card-heading h4{font-size:21px}
+.admin-panel-dashboard .admin-overview-icon{width:39px;height:39px}
+.admin-panel-dashboard .admin-order-health-total strong{font-size:36px}
+.admin-panel-dashboard .admin-order-health-total span{font-size:12px}
+.admin-panel-dashboard .admin-status-bar-row>div:first-child span,
+.admin-panel-dashboard .admin-status-bar-row>div:first-child strong{font-size:12px}
+.admin-panel-dashboard .admin-status-bars{gap:16px}
+.admin-panel-dashboard .admin-status-track{height:10px}
+.admin-panel-dashboard .admin-order-health-foot>span{font-size:11px}
+.admin-panel-dashboard .admin-order-health-foot button,
+.admin-panel-dashboard .admin-overview-link{font-size:12px}
+.admin-panel-dashboard .admin-top-product{grid-template-columns:25px 48px minmax(0,1fr) auto;gap:11px;padding:11px 0}
+.admin-panel-dashboard .admin-top-product-image{width:46px;height:48px}
+.admin-panel-dashboard .admin-product-rank{font-size:12px}
+.admin-panel-dashboard .admin-top-product-name strong{font-size:13px}
+.admin-panel-dashboard .admin-top-product-name small{font-size:11px}
+.admin-panel-dashboard .admin-top-product>b{font-size:18px}
+.admin-panel-dashboard .admin-recent-table th{font-size:10px;letter-spacing:.6px}
+.admin-panel-dashboard .admin-recent-table td{font-size:12px;padding:14px 10px}
+.admin-panel-dashboard .admin-order-pill{font-size:10px;padding:6px 9px}
+.admin-panel-dashboard .admin-overview .admin-empty{font-size:13px;line-height:1.5}
+.admin-panel-dashboard .admin-recent-orders{padding:22px}
+
+/* Larger type across Products, Orders, Customers, Reviews and Settings */
+.admin-panel:not(.admin-panel-dashboard) .admin-heading-copy h2{font-size:29px}
+.admin-panel:not(.admin-panel-dashboard) .admin-heading-copy p{font-size:12px}
+.admin-panel:not(.admin-panel-dashboard) .admin-tabs button{font-size:12px;min-height:46px}
+.admin-panel:not(.admin-panel-dashboard) .admin-nav-count{font-size:10px}
+.admin-panel:not(.admin-panel-dashboard) .admin-stats span{font-size:10px}
+.admin-panel:not(.admin-panel-dashboard) .admin-stats strong{font-size:27px}
+.admin-panel:not(.admin-panel-dashboard) .admin-section-heading h3,
+.admin-panel:not(.admin-panel-dashboard) .admin-management-section .admin-section-heading h3{font-size:26px}
+.admin-panel:not(.admin-panel-dashboard) .admin-section-heading .eyebrow{font-size:10px}
+.admin-panel:not(.admin-panel-dashboard) .admin-new-button{font-size:12px;min-height:42px;padding:0 14px}
+.admin-panel:not(.admin-panel-dashboard) .admin-product-info>strong{font-size:18px}
+.admin-panel:not(.admin-panel-dashboard) .admin-product-info>span:last-child{font-size:12px}
+.admin-panel:not(.admin-panel-dashboard) .admin-status{font-size:10px}
+.admin-panel:not(.admin-panel-dashboard) .admin-edit-button,
+.admin-panel:not(.admin-panel-dashboard) .admin-cancel-button{font-size:11px;min-height:34px}
+.admin-panel:not(.admin-panel-dashboard) .admin-product-form,
+.admin-panel:not(.admin-panel-dashboard) .admin-settings-form{gap:15px}
+.admin-panel:not(.admin-panel-dashboard) .admin-product-form label,
+.admin-panel:not(.admin-panel-dashboard) .admin-settings-form label,
+.admin-panel:not(.admin-panel-dashboard) .product-review-form label{font-size:13px;gap:8px}
+.admin-panel:not(.admin-panel-dashboard) .admin-product-form label span,
+.admin-panel:not(.admin-panel-dashboard) .admin-settings-form label span,
+.admin-panel:not(.admin-panel-dashboard) .product-review-form label span{font-size:11px}
+.admin-panel:not(.admin-panel-dashboard) .admin-product-form input,
+.admin-panel:not(.admin-panel-dashboard) .admin-product-form textarea,
+.admin-panel:not(.admin-panel-dashboard) .admin-product-form select,
+.admin-panel:not(.admin-panel-dashboard) .admin-settings-form input,
+.admin-panel:not(.admin-panel-dashboard) .product-review-form input,
+.admin-panel:not(.admin-panel-dashboard) .product-review-form textarea,
+.admin-panel:not(.admin-panel-dashboard) .product-review-form select{font-size:14px;min-height:43px;padding:10px 12px}
+.admin-panel:not(.admin-panel-dashboard) .admin-product-form textarea,
+.admin-panel:not(.admin-panel-dashboard) .product-review-form textarea{line-height:1.6}
+.admin-panel:not(.admin-panel-dashboard) .admin-save-button{min-height:48px;font-size:12px}
+.admin-panel:not(.admin-panel-dashboard) .admin-form-note{font-size:11px}
+.admin-panel:not(.admin-panel-dashboard) .admin-message{font-size:12px;padding:12px 14px}
+.admin-panel:not(.admin-panel-dashboard) .admin-order-heading strong{font-size:19px}
+.admin-panel:not(.admin-panel-dashboard) .admin-order-heading>div>span,
+.admin-panel:not(.admin-panel-dashboard) .admin-order-address,
+.admin-panel:not(.admin-panel-dashboard) .admin-order-reference{font-size:12px;line-height:1.6}
+.admin-panel:not(.admin-panel-dashboard) .admin-order-payment-state{font-size:11px}
+.admin-panel:not(.admin-panel-dashboard) .admin-order-items,
+.admin-panel:not(.admin-panel-dashboard) .admin-order-totals{font-size:12px;line-height:1.6}
+.admin-panel:not(.admin-panel-dashboard) .admin-order-actions label{font-size:11px}
+.admin-panel:not(.admin-panel-dashboard) .admin-order-actions input{font-size:13px;min-height:40px}
+.admin-panel:not(.admin-panel-dashboard) .admin-order-actions .button{font-size:10px;min-height:40px}
+.admin-panel:not(.admin-panel-dashboard) .admin-order-actions>p{font-size:11px;line-height:1.6}
+.admin-panel:not(.admin-panel-dashboard) .admin-customer-card strong,
+.admin-panel:not(.admin-panel-dashboard) .admin-review-top strong{font-size:18px}
+.admin-panel:not(.admin-panel-dashboard) .admin-customer-card span{font-size:12px;line-height:1.5}
+.admin-panel:not(.admin-panel-dashboard) .admin-review-card>p{font-size:13px;line-height:1.7}
+.admin-panel:not(.admin-panel-dashboard) .admin-review-author{font-size:11px}
+.admin-panel:not(.admin-panel-dashboard) .admin-review-toggle{font-size:11px;min-height:40px}
+.admin-panel:not(.admin-panel-dashboard) .admin-settings-form h4{font-size:21px}
+.admin-panel:not(.admin-panel-dashboard) .admin-image-preview{font-size:12px;line-height:1.6}
+.admin-panel:not(.admin-panel-dashboard) .admin-empty{font-size:13px;line-height:1.65}
+.admin-panel:not(.admin-panel-dashboard) .product-review-form h3{font-size:25px}
+.admin-panel:not(.admin-panel-dashboard) .product-review-form .button{font-size:12px;min-height:44px}
+.admin-panel:not(.admin-panel-dashboard) .admin-product-source{font-size:11px}
+
+@media(max-width:760px){
+  .admin-panel-dashboard .admin-heading-copy h2{font-size:23px}
+  .admin-panel-dashboard .admin-tabs button{font-size:11px;min-height:42px}
+  .admin-panel-dashboard .admin-welcome-row h3{font-size:25px}
+  .admin-panel-dashboard .admin-welcome-row p{font-size:12px}
+  .admin-panel-dashboard .admin-kpi-label span{font-size:9px}
+  .admin-panel-dashboard .admin-kpi-card>small{font-size:11px}
+  .admin-panel-dashboard .admin-overview-card-heading h4{font-size:19px}
+  .admin-panel-dashboard .admin-recent-table th{font-size:9px}
+  .admin-panel-dashboard .admin-recent-table td{font-size:11px}
+  .admin-panel:not(.admin-panel-dashboard) .admin-heading-copy h2{font-size:23px}
+  .admin-panel:not(.admin-panel-dashboard) .admin-tabs button{font-size:11px;min-height:42px}
+  .admin-panel:not(.admin-panel-dashboard) .admin-product-info>strong{font-size:16px}
+  .admin-panel:not(.admin-panel-dashboard) .admin-product-form label,
+  .admin-panel:not(.admin-panel-dashboard) .admin-settings-form label,
+  .admin-panel:not(.admin-panel-dashboard) .product-review-form label{font-size:12px}
+  .admin-panel:not(.admin-panel-dashboard) .admin-product-form input,
+  .admin-panel:not(.admin-panel-dashboard) .admin-product-form textarea,
+  .admin-panel:not(.admin-panel-dashboard) .admin-product-form select,
+  .admin-panel:not(.admin-panel-dashboard) .admin-settings-form input,
+  .admin-panel:not(.admin-panel-dashboard) .product-review-form input,
+  .admin-panel:not(.admin-panel-dashboard) .product-review-form textarea,
+  .admin-panel:not(.admin-panel-dashboard) .product-review-form select{font-size:14px}
+  .admin-panel:not(.admin-panel-dashboard) .admin-order-heading strong{font-size:17px}
+  .admin-panel:not(.admin-panel-dashboard) .admin-customer-card strong,
+  .admin-panel:not(.admin-panel-dashboard) .admin-review-top strong{font-size:16px}
+  .admin-panel:not(.admin-panel-dashboard) .admin-review-card>p{font-size:12px}
+}
