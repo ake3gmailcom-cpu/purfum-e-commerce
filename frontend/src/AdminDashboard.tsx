@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { Archive, Check, MessageSquare, Package, PackagePlus, Pencil, Settings2, ShieldCheck, ShoppingBag, Users, X } from 'lucide-react'
+import { Archive, ArrowUpRight, Check, CircleAlert, Clock3, CreditCard, LayoutDashboard, MessageSquare, Package, PackagePlus, Pencil, Settings2, ShieldCheck, ShoppingBag, TrendingUp, Users, X } from 'lucide-react'
 import { apiRequest } from './api'
 import './AdminDashboard.css'
 
@@ -101,7 +101,7 @@ type StoreSettings = {
   cbeBankAccountNumber: string
 }
 
-type AdminTab = 'catalog' | 'orders' | 'customers' | 'feedback' | 'settings' | 'profile'
+type AdminTab = 'dashboard' | 'catalog' | 'orders' | 'customers' | 'feedback' | 'settings' | 'profile'
 
 const blankSettings: StoreSettings = {
   storeName: 'AUREL Beauty House',
@@ -311,7 +311,7 @@ export default function AdminDashboard({
   const [customers, setCustomers] = useState<AdminCustomer[]>([])
   const [reviews, setReviews] = useState<AdminReview[]>([])
   const [settings, setSettings] = useState<StoreSettings>(blankSettings)
-  const [activeTab, setActiveTab] = useState<AdminTab>('catalog')
+  const [activeTab, setActiveTab] = useState<AdminTab>('dashboard')
   const [form, setForm] = useState<ProductForm>(emptyForm)
   const [editingId, setEditingId] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
@@ -647,14 +647,27 @@ export default function AdminDashboard({
   const lowStockCount = products.filter((product) => product.stock <= product.lowStockThreshold).length
   const pendingOrderCount = orders.filter((order) => order.status === 'PENDING').length
   const pendingReviewCount = reviews.filter((review) => !review.isVisible).length
+  const paidOrders = orders.filter((order) => order.status === 'PAID' || order.payment?.status === 'VERIFIED')
+  const paidRevenue = paidOrders.reduce((sum, order) => sum + Number(order.total || 0), 0)
+  const orderStatusCounts = [
+    { label: 'Paid', count: paidOrders.length, tone: 'paid' },
+    { label: 'Awaiting payment', count: orders.filter((order) => order.status === 'PENDING').length, tone: 'pending' },
+    { label: 'Other status', count: orders.filter((order) => order.status !== 'PAID' && order.status !== 'PENDING').length, tone: 'other' },
+  ]
+  const orderStatusTotal = Math.max(orders.length, 1)
+  const topProducts = Object.entries(orders.reduce<Record<string, number>>((totals, order) => {
+    order.items.forEach((item) => { totals[item.productName] = (totals[item.productName] ?? 0) + item.quantity })
+    return totals
+  }, {})).sort((a, b) => b[1] - a[1]).slice(0, 4)
+  const recentOrders = orders.slice(0, 5)
 
   return (
     <div className="admin-overlay" role="presentation">
-      <section className="admin-panel" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+      <section className={activeTab === "dashboard" ? "admin-panel admin-panel-dashboard" : "admin-panel"} role="dialog" aria-modal="true" aria-labelledby="admin-title">
         <header className="admin-header">
           <div className="admin-heading-copy">
             <div className="eyebrow">{settings.storeName} · MANAGEMENT STUDIO</div>
-            <h2 id="admin-title">{activeTab === 'catalog' ? 'Products & inventory' : activeTab === 'orders' ? 'Orders & payments' : activeTab === 'customers' ? 'Customer accounts' : activeTab === 'feedback' ? 'Customer feedback' : activeTab === 'settings' ? 'Store settings' : 'Administrator profile'}</h2>
+            <h2 id="admin-title">{activeTab === 'dashboard' ? 'Dashboard overview' : activeTab === 'catalog' ? 'Products & inventory' : activeTab === 'orders' ? 'Orders & payments' : activeTab === 'customers' ? 'Customer accounts' : activeTab === 'feedback' ? 'Customer feedback' : activeTab === 'settings' ? 'Store settings' : 'Administrator profile'}</h2>
             <p>Manage your store, orders and customer experience in one place.</p>
           </div>
           <div className="admin-header-actions">
@@ -672,21 +685,59 @@ export default function AdminDashboard({
         </div>
 
         <nav className="admin-tabs" aria-label="Admin sections">
-          {([
-            ['catalog', 'Products', Package],
-            ['orders', 'Orders & payments', ShoppingBag],
-            ['customers', 'Customers', Users],
-            ['feedback', `Feedback${pendingReviewCount ? ` · ${pendingReviewCount}` : ''}`, MessageSquare],
-            ['settings', 'Store & payments', Settings2],
-            ['profile', 'Admin profile', ShieldCheck],
-          ] as const).map(([tab, label, Icon]) => (
-            <button key={tab} className={activeTab === tab ? 'is-active' : ''} aria-current={activeTab === tab ? 'page' : undefined} onClick={() => setActiveTab(tab)}>
-              <Icon size={17} strokeWidth={1.8} /><span>{label}</span>{tab === 'orders' && pendingOrderCount > 0 ? <b className="admin-nav-count">{pendingOrderCount}</b> : null}
-            </button>
-          ))}
+          <div className="admin-nav-group">
+            <span className="admin-nav-label">CORE NAVIGATION</span>
+            <button className={activeTab === 'dashboard' ? 'is-active' : ''} aria-current={activeTab === 'dashboard' ? 'page' : undefined} onClick={() => setActiveTab('dashboard')}><LayoutDashboard size={17}/><span>Dashboard</span></button>
+            <button className={activeTab === 'catalog' ? 'is-active' : ''} aria-current={activeTab === 'catalog' ? 'page' : undefined} onClick={() => setActiveTab('catalog')}><Package size={17}/><span>Products</span></button>
+            <button className={activeTab === 'orders' ? 'is-active' : ''} aria-current={activeTab === 'orders' ? 'page' : undefined} onClick={() => setActiveTab('orders')}><ShoppingBag size={17}/><span>Orders</span>{pendingOrderCount > 0 ? <b className="admin-nav-count">{pendingOrderCount}</b> : null}</button>
+            <button className={activeTab === 'customers' ? 'is-active' : ''} aria-current={activeTab === 'customers' ? 'page' : undefined} onClick={() => setActiveTab('customers')}><Users size={17}/><span>Customers</span></button>
+          </div>
+          <div className="admin-nav-group">
+            <span className="admin-nav-label">CONTENT &amp; SETTINGS</span>
+            <button className={activeTab === 'feedback' ? 'is-active' : ''} aria-current={activeTab === 'feedback' ? 'page' : undefined} onClick={() => setActiveTab('feedback')}><MessageSquare size={17}/><span>Reviews</span>{pendingReviewCount > 0 ? <b className="admin-nav-count">{pendingReviewCount}</b> : null}</button>
+            <button className={activeTab === 'settings' ? 'is-active' : ''} aria-current={activeTab === 'settings' ? 'page' : undefined} onClick={() => setActiveTab('settings')}><Settings2 size={17}/><span>Store settings</span></button>
+            <button className={activeTab === 'profile' ? 'is-active' : ''} aria-current={activeTab === 'profile' ? 'page' : undefined} onClick={() => setActiveTab('profile')}><ShieldCheck size={17}/><span>Admin profile</span></button>
+          </div>
         </nav>
 
         <div className="admin-content">
+          {activeTab === 'dashboard' && (
+            <section className="admin-overview" aria-label="Dashboard overview">
+              <div className="admin-welcome-row">
+                <div><span className="eyebrow">YOUR STORE AT A GLANCE</span><h3>Welcome back, {adminUser.name.split(' ')[0]}.</h3><p>Here is what is happening at {settings.storeName} today.</p></div>
+                <span className="admin-overview-date">LIVE STORE OVERVIEW</span>
+              </div>
+              <div className="admin-kpi-grid">
+                <article className="admin-kpi-card admin-kpi-featured"><div className="admin-kpi-label"><TrendingUp size={16}/> <span>PAID REVENUE</span></div><strong>{formatPrice(String(paidRevenue))}</strong><small>From {paidOrders.length} paid {paidOrders.length === 1 ? 'order' : 'orders'}</small></article>
+                <article className="admin-kpi-card"><div className="admin-kpi-label"><ShoppingBag size={16}/> <span>TOTAL ORDERS</span></div><strong>{orders.length}</strong><small>Orders received</small></article>
+                <article className="admin-kpi-card"><div className="admin-kpi-label"><Users size={16}/> <span>CUSTOMERS</span></div><strong>{customers.length}</strong><small>Registered accounts</small></article>
+                <article className="admin-kpi-card"><div className="admin-kpi-label"><Clock3 size={16}/> <span>AWAITING ACTION</span></div><strong>{pendingOrderCount + pendingReviewCount}</strong><small>{pendingOrderCount} orders · {pendingReviewCount} reviews</small></article>
+              </div>
+              <div className="admin-overview-grid">
+                <article className="admin-overview-card admin-order-health">
+                  <div className="admin-overview-card-heading"><div><span className="eyebrow">OPERATIONS</span><h4>Order activity</h4></div><span className="admin-overview-icon"><CreditCard size={17}/></span></div>
+                  <div className="admin-order-health-total"><strong>{orders.length}</strong><span>orders in the system</span></div>
+                  <div className="admin-status-bars">
+                    {orderStatusCounts.map((item) => <div className="admin-status-bar-row" key={item.label}><div><span>{item.label}</span><strong>{item.count}</strong></div><div className="admin-status-track"><span className={item.tone} style={{ width: (item.count / orderStatusTotal * 100) + '%' }}/></div></div>)}
+                  </div>
+                  <div className="admin-order-health-foot"><span><CircleAlert size={14}/> {pendingOrderCount} need payment review</span><button onClick={() => setActiveTab('orders')}>View orders <ArrowUpRight size={14}/></button></div>
+                </article>
+                <article className="admin-overview-card admin-top-products">
+                  <div className="admin-overview-card-heading"><div><span className="eyebrow">PRODUCT PERFORMANCE</span><h4>Top ordered products</h4></div><span className="admin-overview-icon"><Package size={17}/></span></div>
+                  {topProducts.length ? <div className="admin-top-product-list">{topProducts.map(([name, quantity], index) => {
+                    const product = products.find((item) => item.name === name)
+                    return <div className="admin-top-product" key={name}><span className="admin-product-rank">{String(index + 1).padStart(2, '0')}</span><span className="admin-top-product-image">{product?.images[0]?.url ? <img src={product.images[0].url} alt=""/> : <Package size={17}/>}</span><span className="admin-top-product-name"><strong>{name}</strong><small>{quantity} {quantity === 1 ? 'unit' : 'units'} ordered</small></span><b>{quantity}</b></div>
+                  })}</div> : <p className="admin-empty">Product rankings will appear when customers place orders.</p>}
+                  <button className="admin-overview-link" onClick={() => setActiveTab('catalog')}>Manage products <ArrowUpRight size={14}/></button>
+                </article>
+              </div>
+              <article className="admin-overview-card admin-recent-orders">
+                <div className="admin-overview-card-heading"><div><span className="eyebrow">LATEST ACTIVITY</span><h4>Recent orders</h4></div><button className="admin-overview-link" onClick={() => setActiveTab('orders')}>View all orders <ArrowUpRight size={14}/></button></div>
+                {ordersLoading ? <p className="admin-empty">Loading recent orders…</p> : recentOrders.length ? <div className="admin-recent-table-wrap"><table className="admin-recent-table"><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>ITEMS</th><th>PAYMENT</th><th>STATUS</th><th className="align-right">TOTAL</th></tr></thead><tbody>{recentOrders.map((order) => <tr key={order.id}><td><strong>{order.orderNumber}</strong></td><td>{order.customer.name}</td><td>{order.items.reduce((sum, item) => sum + item.quantity, 0)}</td><td>{order.payment?.method.replaceAll('_', ' ') ?? 'Not selected'}</td><td><span className={'admin-order-pill ' + (order.status === 'PAID' ? 'is-paid' : order.status === 'PENDING' ? 'is-pending' : 'is-other')}>{order.status}</span></td><td className="align-right"><strong>{formatPrice(order.total)}</strong></td></tr>)}</tbody></table></div> : <p className="admin-empty">No orders have been placed yet.</p>}
+              </article>
+            </section>
+          )}
+
           {activeTab === 'catalog' && <>
           <section className="admin-list-section" aria-labelledby="admin-list-title">
             <div className="admin-section-heading">
