@@ -520,3 +520,44 @@
   .admin-section-heading h3,
   .admin-management-section .admin-section-heading h3{font-weight:800}
 }
+
+
+/* Sidebar harmonized with the ivory detail workspace */
+.admin-tabs{
+  background:linear-gradient(180deg,#fffaf8 0%,#fff6f3 100%);
+  border-right:1px solid #eee1df;
+}
+.admin-tabs::before{color:#a47a50}
+.admin-tabs button{
+  color:#5f454d;
+  background:transparent;
+  border-color:transparent;
+  font-weight:700;
+}
+.admin-tabs button svg{color:#a46b37}
+.admin-tabs button:hover{
+  color:#791638;
+  background:#f9e9e9;
+  border-color:#f0d9dc;
+}
+.admin-tabs button.is-active{
+  color:#781337;
+  background:linear-gradient(100deg,#f8e5e7 0%,#fff0ee 100%);
+  border-color:#eacdd1;
+  box-shadow:inset 3px 0 0 #8d1740,0 3px 10px rgba(88,29,48,.045);
+}
+.admin-tabs button.is-active svg{color:#8d1740}
+.admin-nav-count{
+  background:#8d1740;
+  color:#fffaf8;
+  box-shadow:0 2px 5px rgba(141,23,64,.18);
+}
+@media(max-width:680px){
+  .admin-tabs{
+    background:#fffaf8;
+    border-bottom:1px solid #eee1df;
+  }
+  .admin-tabs button.is-active{
+    box-shadow:inset 0 -3px 0 #8d1740;
+  }
+}
