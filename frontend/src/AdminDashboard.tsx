@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { Archive, Check, PackagePlus, Pencil, X } from 'lucide-react'
+import { Archive, Check, CreditCard, MessageSquare, Package, PackagePlus, Pencil, Settings2, ShieldCheck, ShoppingBag, Users, X } from 'lucide-react'
 import { apiRequest } from './api'
 import './AdminDashboard.css'
 
@@ -652,11 +652,15 @@ export default function AdminDashboard({
     <div className="admin-overlay" role="presentation">
       <section className="admin-panel" role="dialog" aria-modal="true" aria-labelledby="admin-title">
         <header className="admin-header">
-          <div>
-            <div className="eyebrow">{settings.storeName} · ADMIN CONSOLE</div>
+          <div className="admin-heading-copy">
+            <div className="eyebrow">{settings.storeName} · MANAGEMENT STUDIO</div>
             <h2 id="admin-title">{activeTab === 'catalog' ? 'Products & inventory' : activeTab === 'orders' ? 'Orders & payments' : activeTab === 'customers' ? 'Customer accounts' : activeTab === 'feedback' ? 'Customer feedback' : activeTab === 'settings' ? 'Store settings' : 'Administrator profile'}</h2>
+            <p>Manage your store, orders and customer experience in one place.</p>
           </div>
-          <button className="icon-button" onClick={onClose} aria-label="Close admin dashboard"><X size={21} /></button>
+          <div className="admin-header-actions">
+            <div className="admin-user-chip"><span className="admin-user-avatar">{adminUser.name.trim().charAt(0).toUpperCase()}</span><span><strong>{adminUser.name}</strong><small>Administrator</small></span></div>
+            <button className="icon-button admin-close-button" onClick={onClose} aria-label="Close admin dashboard"><X size={19} /></button>
+          </div>
         </header>
 
         <div className="admin-stats" aria-label="Store overview">
@@ -669,15 +673,15 @@ export default function AdminDashboard({
 
         <nav className="admin-tabs" aria-label="Admin sections">
           {([
-            ['catalog', 'PRODUCTS'],
-            ['orders', 'ORDERS'],
-            ['customers', 'CUSTOMERS'],
-            ['feedback', `FEEDBACK${pendingReviewCount ? ` · ${pendingReviewCount}` : ''}`],
-            ['settings', 'STORE & PAYMENTS'],
-            ['profile', 'ADMIN PROFILE'],
-          ] as const).map(([tab, label]) => (
+            ['catalog', 'Products', Package],
+            ['orders', 'Orders & payments', ShoppingBag],
+            ['customers', 'Customers', Users],
+            ['feedback', `Feedback${pendingReviewCount ? ` · ${pendingReviewCount}` : ''}`, MessageSquare],
+            ['settings', 'Store & payments', Settings2],
+            ['profile', 'Admin profile', ShieldCheck],
+          ] as const).map(([tab, label, Icon]) => (
             <button key={tab} className={activeTab === tab ? 'is-active' : ''} aria-current={activeTab === tab ? 'page' : undefined} onClick={() => setActiveTab(tab)}>
-              {label}
+              <Icon size={17} strokeWidth={1.8} /><span>{label}</span>{tab === 'orders' && pendingOrderCount > 0 ? <b className="admin-nav-count">{pendingOrderCount}</b> : null}
             </button>
           ))}
         </nav>
