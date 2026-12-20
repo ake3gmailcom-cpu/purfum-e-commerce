@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { Archive, Check, CreditCard, MessageSquare, Package, PackagePlus, Pencil, Settings2, ShieldCheck, ShoppingBag, Users, X } from 'lucide-react'
+import { Archive, Check, MessageSquare, Package, PackagePlus, Pencil, Settings2, ShieldCheck, ShoppingBag, Users, X } from 'lucide-react'
 import { apiRequest } from './api'
 import './AdminDashboard.css'
 
