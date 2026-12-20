@@ -98,7 +98,7 @@ type ManualTransferOrder = {
 
 const defaultStorefrontSettings: StorefrontSettings = {
   storeName: 'AUREL Beauty House',
-  announcement: 'THOUGHTFUL DELIVERY · ADDIS ABABA, ETHIOPIA',
+  announcement: '✦ Free Shipping on Orders Over $50  |  Beauty for a More Confident You',
   logoUrl: null,
   heroEyebrowEn: null,
   heroTitleEn: null,
@@ -646,7 +646,7 @@ function App() {
   return (
     <div className={`site-shell${darkMode ? ' theme-dark' : ''}`}>
       <div className="announcement">
-        <span className="announcement-message">{isAmharic ? 'በአዲስ አበባ በጥንቃቄ የተዘጋጀ አቅርቦት' : '✦ Free Shipping on Orders Over $50  |  Beauty for a More Confident You'}</span>
+        <span className="announcement-message">{isAmharic ? 'በአዲስ አበባ በጥንቃቄ የተዘጋጀ አቅርቦት' : storefrontSettings.announcement}</span>
         <span className="announcement-location">TRACK ORDER&nbsp; | &nbsp;SUPPORT</span>
       </div>
       {storefrontSettingsError && <p className="storefront-settings-warning" role="status">Store settings are temporarily unavailable. Showing default storefront details.</p>}
