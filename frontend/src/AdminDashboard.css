@@ -871,3 +871,57 @@
   .admin-overview-card{padding:15px}
   .admin-recent-table th,.admin-recent-table td{padding:10px 8px}
 }
+
+
+/* AUREL sidebar color refresh: distinct luxury plum navigation */
+.admin-panel-dashboard .admin-tabs{
+  background:linear-gradient(180deg,#65102f 0%,#7f183d 56%,#541027 100%);
+  border-right:1px solid #4d0d24;
+  box-shadow:inset -1px 0 rgba(255,255,255,.08);
+}
+.admin-panel-dashboard .admin-nav-label{
+  color:#e8bdc9;
+}
+.admin-panel-dashboard .admin-tabs button{
+  color:#f8e8ed;
+  border-color:transparent;
+  background:transparent;
+}
+.admin-panel-dashboard .admin-tabs button svg{
+  color:#e5b8a0;
+}
+.admin-panel-dashboard .admin-tabs button:hover{
+  color:#fff;
+  background:rgba(255,239,244,.12);
+  border-color:rgba(255,255,255,.13);
+}
+.admin-panel-dashboard .admin-tabs button.is-active{
+  color:#65102f;
+  background:linear-gradient(100deg,#fff0e7 0%,#f7dce3 100%);
+  border-color:#f5d3dc;
+  box-shadow:0 5px 14px rgba(35,5,19,.2);
+}
+.admin-panel-dashboard .admin-tabs button.is-active svg{
+  color:#8b1d43;
+}
+.admin-panel-dashboard .admin-nav-count{
+  color:#fff;
+  background:#a82a52;
+  box-shadow:none;
+}
+@media(max-width:760px){
+  .admin-panel-dashboard .admin-tabs{
+    background:linear-gradient(90deg,#65102f 0%,#7f183d 56%,#541027 100%);
+    border-bottom:1px solid #4d0d24;
+  }
+  .admin-panel-dashboard .admin-tabs button{
+    color:#f8e8ed;
+    background:rgba(255,255,255,.07);
+    border-color:rgba(255,255,255,.1);
+  }
+  .admin-panel-dashboard .admin-tabs button.is-active{
+    color:#65102f;
+    background:linear-gradient(100deg,#fff0e7 0%,#f7dce3 100%);
+    border-color:#f5d3dc;
+  }
+}
