@@ -640,3 +640,234 @@
     box-shadow:inset 0 -3px 0 #8d1740;
   }
 }
+
+
+/* AUREL admin dashboard — reference-inspired management overview */
+.admin-panel-dashboard{
+  grid-template-columns:220px minmax(0,1fr);
+  grid-template-rows:92px minmax(0,1fr);
+  background:#fbf7f8;
+}
+.admin-panel-dashboard .admin-header{
+  grid-column:1/-1;
+  min-height:92px;
+  padding:17px 28px;
+  background:#fffdfd;
+  border-bottom:1px solid #f1e7e9;
+}
+.admin-panel-dashboard .admin-heading-copy h2{
+  margin:3px 0 2px;
+  font:700 25px/1.15 var(--serif);
+  color:#801738;
+}
+.admin-panel-dashboard .admin-heading-copy p{font-size:10px;color:#8b7a80}
+.admin-panel-dashboard .admin-stats{display:none}
+.admin-panel-dashboard .admin-tabs{
+  grid-column:1;grid-row:2;
+  display:flex;flex-direction:column;align-items:stretch;
+  gap:26px;padding:25px 13px 20px;
+  background:#fff;
+  border-right:1px solid #f0e7e9;
+  overflow-y:auto;
+}
+.admin-panel-dashboard .admin-tabs::before{display:none}
+.admin-nav-group{display:flex;flex-direction:column;gap:5px}
+.admin-nav-label{
+  display:block;padding:0 12px 9px;
+  color:#a18c91;font-size:8px;font-weight:800;
+  letter-spacing:1.45px;
+}
+.admin-panel-dashboard .admin-tabs button{
+  min-height:40px;padding:0 11px;
+  border:1px solid transparent;border-radius:7px;
+  color:#65575c;background:transparent;
+  font-size:10px;font-weight:600;
+  text-align:left;
+}
+.admin-panel-dashboard .admin-tabs button svg{color:#9a858b}
+.admin-panel-dashboard .admin-tabs button:hover{
+  color:#851a3c;background:#fbf0f2;border-color:#f4e3e7;
+  transform:translateX(2px);
+}
+.admin-panel-dashboard .admin-tabs button.is-active{
+  color:#fff;background:#9b2346;
+  border-color:#9b2346;
+  box-shadow:0 5px 13px rgba(139,28,62,.16);
+}
+.admin-panel-dashboard .admin-tabs button.is-active svg{color:#fff}
+.admin-panel-dashboard .admin-nav-count{
+  background:#fff;color:#8b1b3c;
+  box-shadow:none;
+}
+.admin-panel-dashboard .admin-content{
+  grid-column:2;grid-row:2;
+  display:block;min-width:0;min-height:0;
+  overflow:auto;padding:23px 25px 28px;
+  background:#f8f1f3;
+}
+.admin-overview{max-width:1440px;margin:0 auto;display:flex;flex-direction:column;gap:17px}
+.admin-welcome-row{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:0 2px 2px;
+}
+.admin-welcome-row .eyebrow{color:#9a6b54;font-weight:800}
+.admin-welcome-row h3{
+  margin:5px 0 3px;color:#30252a;
+  font:700 clamp(21px,2.2vw,28px)/1.15 var(--serif);
+}
+.admin-welcome-row p{margin:0;color:#88777d;font-size:10px}
+.admin-overview-date{
+  padding:8px 12px;border:1px solid #eddde1;border-radius:20px;
+  background:#fff;color:#8e5263;font-size:8px;font-weight:800;letter-spacing:1px;
+}
+.admin-kpi-grid{
+  display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr;
+  gap:12px;
+}
+.admin-kpi-card{
+  min-height:116px;padding:16px 17px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:9px;
+  border:1px solid #f0e3e6;border-radius:12px;
+  background:#fff;box-shadow:0 4px 15px rgba(61,33,44,.035);
+  transition:transform .2s,box-shadow .2s;
+}
+.admin-kpi-card:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(61,33,44,.08)}
+.admin-kpi-featured{
+  color:#fff;background:linear-gradient(145deg,#9e2448 0%,#801736 100%);
+  border-color:#8b1c3d;box-shadow:0 8px 20px rgba(139,28,62,.14);
+}
+.admin-kpi-label{display:flex;align-items:center;gap:8px;color:#927d84}
+.admin-kpi-label svg{color:#a66d50}
+.admin-kpi-label span{font-size:8px;font-weight:800;letter-spacing:1px}
+.admin-kpi-card>strong{
+  color:#34262d;font:700 clamp(21px,2.1vw,29px)/1.1 var(--serif);
+  font-variant-numeric:tabular-nums;
+}
+.admin-kpi-card>small{color:#98878c;font-size:9px}
+.admin-kpi-featured .admin-kpi-label,.admin-kpi-featured .admin-kpi-label svg,
+.admin-kpi-featured>strong,.admin-kpi-featured>small{color:#fff}
+.admin-kpi-featured>small{opacity:.78}
+.admin-overview-grid{
+  display:grid;grid-template-columns:minmax(0,1.18fr) minmax(300px,.82fr);
+  gap:14px;align-items:stretch;
+}
+.admin-overview-card{
+  min-width:0;padding:19px;
+  border:1px solid #f0e4e6;border-radius:12px;
+  background:#fff;box-shadow:0 4px 16px rgba(61,33,44,.035);
+}
+.admin-overview-card-heading{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:14px;
+}
+.admin-overview-card-heading .eyebrow{color:#a27a63;font-size:7px;font-weight:800;letter-spacing:1.1px}
+.admin-overview-card-heading h4{
+  margin:4px 0 0;color:#392831;
+  font:700 18px/1.2 var(--serif);
+}
+.admin-overview-icon{
+  display:grid;place-items:center;width:34px;height:34px;
+  border-radius:9px;background:#f9ecef;color:#912044;
+}
+.admin-order-health-total{display:flex;align-items:baseline;gap:9px;margin:3px 0 18px}
+.admin-order-health-total strong{color:#861a3b;font:700 30px var(--serif)}
+.admin-order-health-total span{color:#95848a;font-size:9px}
+.admin-status-bars{display:flex;flex-direction:column;gap:13px}
+.admin-status-bar-row>div:first-child{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px}
+.admin-status-bar-row>div:first-child span{color:#76676d;font-size:9px;font-weight:600}
+.admin-status-bar-row>div:first-child strong{color:#503b43;font-size:9px}
+.admin-status-track{height:8px;overflow:hidden;border-radius:20px;background:#f5edef}
+.admin-status-track span{display:block;height:100%;min-width:0;border-radius:20px;transition:width .3s}
+.admin-status-track .paid{background:#a52b50}
+.admin-status-track .pending{background:#d7a66e}
+.admin-status-track .other{background:#a9a0a3}
+.admin-order-health-foot{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  margin-top:20px;padding-top:13px;border-top:1px solid #f3e9eb;
+}
+.admin-order-health-foot>span{display:flex;align-items:center;gap:6px;color:#917d83;font-size:8px}
+.admin-order-health-foot>span svg{color:#b17d4c}
+.admin-order-health-foot button,.admin-overview-link{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:0;border:0;background:transparent;color:#8d1b40;
+  font-size:9px;font-weight:800;cursor:pointer;
+}
+.admin-order-health-foot button:hover,.admin-overview-link:hover{color:#bd4969}
+.admin-top-product-list{display:flex;flex-direction:column}
+.admin-top-product{
+  display:grid;grid-template-columns:22px 42px minmax(0,1fr) auto;
+  align-items:center;gap:9px;padding:9px 0;
+  border-bottom:1px solid #f4ebed;
+}
+.admin-top-product:last-child{border-bottom:0}
+.admin-product-rank{color:#b39ba1;font:700 10px var(--serif)}
+.admin-top-product-image{
+  width:40px;height:42px;display:grid;place-items:center;overflow:hidden;
+  border-radius:7px;background:#f8eff0;color:#a67a5c;
+}
+.admin-top-product-image img{width:100%;height:100%;object-fit:cover}
+.admin-top-product-name{display:flex;flex-direction:column;gap:4px;min-width:0}
+.admin-top-product-name strong{
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:#49323b;font-size:10px;font-weight:750;
+}
+.admin-top-product-name small{color:#98868b;font-size:8px}
+.admin-top-product>b{color:#8d1b40;font:700 15px var(--serif)}
+.admin-top-products>.admin-overview-link{margin-top:13px}
+.admin-recent-orders{padding:18px 19px}
+.admin-recent-orders .admin-overview-card-heading{margin-bottom:10px}
+.admin-recent-table-wrap{width:100%;overflow-x:auto}
+.admin-recent-table{width:100%;border-collapse:collapse;white-space:nowrap}
+.admin-recent-table th{
+  padding:10px 9px;text-align:left;
+  color:#9a898e;font-size:7px;font-weight:800;letter-spacing:.8px;
+  border-bottom:1px solid #eee3e6;
+}
+.admin-recent-table td{
+  padding:12px 9px;color:#6d5c63;font-size:9px;
+  border-bottom:1px solid #f4edef;
+}
+.admin-recent-table tbody tr:last-child td{border-bottom:0}
+.admin-recent-table td strong{color:#47313a;font-weight:800}
+.admin-recent-table .align-right{text-align:right}
+.admin-order-pill{
+  display:inline-flex;padding:5px 8px;border-radius:20px;
+  background:#f2edef;color:#796a70;font-size:7px;font-weight:800;letter-spacing:.4px;
+}
+.admin-order-pill.is-paid{background:#e8f4ec;color:#42734e}
+.admin-order-pill.is-pending{background:#fff1df;color:#a36b2e}
+.admin-order-pill.is-other{background:#f2edef;color:#796a70}
+.admin-overview .admin-empty{
+  margin:10px 0;padding:17px;border:1px dashed #ead9de;
+  background:#fffafb;color:#927e85;font-size:10px;
+}
+@media(max-width:1050px){
+  .admin-panel-dashboard{grid-template-columns:190px minmax(0,1fr)}
+  .admin-panel-dashboard .admin-content{padding:19px}
+  .admin-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .admin-panel-dashboard{display:flex;flex-direction:column;overflow:auto}
+  .admin-panel-dashboard .admin-header{min-height:78px;padding:13px 16px}
+  .admin-panel-dashboard .admin-heading-copy h2{font-size:21px}
+  .admin-panel-dashboard .admin-user-chip{display:none}
+  .admin-panel-dashboard .admin-tabs{
+    display:flex;flex-direction:row;gap:7px;padding:9px 10px;
+    overflow-x:auto;overflow-y:hidden;border-right:0;border-bottom:1px solid #f0e7e9;
+  }
+  .admin-panel-dashboard .admin-nav-group{display:contents}
+  .admin-panel-dashboard .admin-nav-label{display:none}
+  .admin-panel-dashboard .admin-tabs button{
+    flex:none;width:auto;min-height:36px;padding:0 10px;gap:7px;
+    border:1px solid #f0e5e7;background:#fff;font-size:8px;
+  }
+  .admin-panel-dashboard .admin-tabs button.is-active{background:#9b2346;border-color:#9b2346}
+  .admin-panel-dashboard .admin-content{overflow:visible;padding:15px 12px 22px}
+  .admin-welcome-row{align-items:flex-start}
+  .admin-overview-date{display:none}
+  .admin-overview-grid{grid-template-columns:1fr}
+  .admin-kpi-card{min-height:100px;padding:13px}
+  .admin-kpi-card>strong{font-size:22px}
+  .admin-overview-card{padding:15px}
+  .admin-recent-table th,.admin-recent-table td{padding:10px 8px}
+}
