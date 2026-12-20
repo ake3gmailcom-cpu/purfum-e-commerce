@@ -915,7 +915,7 @@
 
 
 /* Homepage hero image clarity refinement */
-.hero-photo{background-image:url('https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=2600&q=95');background-position:center 53%;background-size:cover;}
+.hero-photo{background-image:url('https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=2600&q=95');background-position:center 53%;background-size:cover;}
 .hero-photo img{filter:brightness(1.08) contrast(1.08) saturate(1.08);image-rendering:auto;}
 .hero-photo::after{background:linear-gradient(90deg,rgba(17,17,15,.48) 0%,rgba(17,17,15,.25) 39%,rgba(17,17,15,.02) 77%);}
 @media(max-width:640px){.hero-photo::after{background:linear-gradient(90deg,rgba(17,17,15,.42),rgba(17,17,15,.16) 72%,rgba(17,17,15,.08));}.hero-photo img{filter:brightness(1.06) contrast(1.06) saturate(1.06);}}
