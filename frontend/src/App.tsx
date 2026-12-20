@@ -355,7 +355,7 @@ function App() {
     return () => { active = false }
   }, [])
 
-  const addToCart = async (product: Product) => {
+  const addToCart = async (product: Product): Promise<boolean> => {
     setCartError('')
     setTransferOrder(null)
     const existingLine = cart.find((line) => line.product.id === product.id)
@@ -363,7 +363,8 @@ function App() {
       setCartError(product.stock
         ? `Only ${product.stock} unit${product.stock === 1 ? '' : 's'} of ${product.name} are currently available.`
         : `${product.name} is out of stock.`)
-      return
+      setCartOpen(true)
+      return false
     }
     if (user) {
       try {
@@ -372,10 +373,13 @@ function App() {
           body: JSON.stringify({ productId: product.id }),
         })
         updateCartFromApi(apiCart)
+        setCartOpen(true)
+        return true
       } catch (error) {
-        setCartError(error instanceof Error ? error.message : 'Could not update your cart.')
+        setCartError(error instanceof Error ? error.message : 'Could not update your cart. Please sign in again and retry.')
+        setCartOpen(true)
+        return false
       }
-      return
     }
     setCart((current) => {
       const existing = current.find((line) => line.product.id === product.id)
@@ -388,6 +392,8 @@ function App() {
       }
       return [...current, { product, quantity: 1 }]
     })
+    setCartOpen(true)
+    return true
   }
 
   const changeQuantity = async (productId: string, delta: number) => {
@@ -1138,7 +1144,7 @@ function App() {
               <p>{quickView.description}</p>
               <div className="notes-list"><span>THE NOTES</span>{quickView.notes.map((note) => <i key={note}>{note}</i>)}</div>
               {quickView.live && quickView.stock === 0 && <span className="out-of-stock-note">OUT OF STOCK · This sample cannot be purchased.</span>}
-              <button className="button button-dark quick-add" disabled={quickView.live && (quickView.stock === 0 || (cart.find((line) => line.product.id === quickView.id)?.quantity ?? 0) >= (quickView.stock ?? 0))} onClick={() => { void addToCart(quickView); setQuickView(null); setCartOpen(true) }}>
+              <button className="button button-dark quick-add" disabled={quickView.live && (quickView.stock === 0 || (cart.find((line) => line.product.id === quickView.id)?.quantity ?? 0) >= (quickView.stock ?? 0))} onClick={async () => { const added = await addToCart(quickView); if (added) setQuickView(null) }}>
                 ADD TO BAG — {money(quickView.price)} <ShoppingBag size={16} />
               </button>
               <span className="authenticity-note"><Check size={14} /> AUTHENTIC, THOUGHTFULLY SOURCED</span>
