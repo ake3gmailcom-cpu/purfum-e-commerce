@@ -814,3 +814,27 @@
   .quote-section blockquote{font-size:clamp(19px,5vw,24px)}
   .quote-section .desktop-break{display:none}
 }
+
+
+/* AUREL hero image clarity correction */
+.hero-photo{
+  background-image:url('https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=2400&q=95');
+  background-position:center 48%;
+  background-size:cover;
+}
+.hero-photo::after{
+  background:
+    linear-gradient(90deg,rgba(255,225,226,.48) 0%,rgba(255,220,222,.30) 34%,rgba(255,218,220,.10) 62%,rgba(255,218,220,.02) 100%),
+    linear-gradient(0deg,rgba(255,225,226,.08),transparent 38%);
+}
+@media(max-width:640px){
+  .hero-photo{
+    background-image:url('https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1600&q=95');
+    background-position:64% center;
+  }
+  .hero-photo::after{
+    background:
+      linear-gradient(90deg,rgba(255,225,226,.62) 0%,rgba(255,225,226,.43) 48%,rgba(255,225,226,.12) 100%),
+      linear-gradient(0deg,rgba(255,225,226,.08),transparent 40%);
+  }
+}
