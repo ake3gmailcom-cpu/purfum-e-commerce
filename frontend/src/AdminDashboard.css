@@ -405,3 +405,118 @@
   .admin-review-top{flex-direction:column}
   .admin-profile-grid{grid-template-columns:1fr;gap:16px}
 }
+
+
+/* AUREL admin: stronger typography and purposeful color hierarchy */
+.admin-heading-copy h2{
+  color:#761333;
+  font-weight:700;
+  letter-spacing:-.45px;
+}
+.admin-heading-copy .eyebrow{
+  color:#a46b37;
+  font-weight:800;
+}
+.admin-heading-copy p{
+  color:#765e64;
+  font-weight:500;
+}
+.admin-user-chip strong{color:#64132f;font-weight:800}
+.admin-user-chip small{color:#9a665f;font-weight:600}
+.admin-stats span{
+  color:#795c63;
+  font-weight:800;
+  letter-spacing:1.05px;
+}
+.admin-stats strong{
+  color:#85163b;
+  font-weight:800;
+}
+.admin-tabs button{
+  color:#654b54;
+  font-weight:700;
+}
+.admin-tabs button svg{color:#a46b37}
+.admin-tabs button.is-active{
+  color:#781337;
+  font-weight:800;
+  background:linear-gradient(100deg,#fff 0%,#fff0f1 100%);
+}
+.admin-tabs button.is-active svg{color:#9a5d32}
+.admin-section-heading h3,
+.admin-management-section .admin-section-heading h3{
+  color:#65152f;
+  font-weight:700;
+}
+.admin-section-heading .eyebrow{color:#a46b37;font-weight:800}
+.admin-product-info>strong{
+  color:#4b2635;
+  font-weight:800;
+}
+.admin-product-info>span:last-child{
+  color:#806b70;
+  font-weight:600;
+}
+.admin-status{
+  color:#a3483d;
+  font-weight:800;
+}
+.admin-status.is-published{color:#3f7950}
+.admin-edit-button,.admin-cancel-button{
+  font-weight:800;
+}
+.admin-product-form label,.admin-settings-form label,
+.admin-order-actions label{
+  color:#674e56;
+  font-weight:700;
+}
+.admin-product-form label span,.admin-settings-form label span{
+  color:#9a6b52;
+  font-weight:700;
+}
+.admin-product-form input,.admin-product-form textarea,.admin-product-form select,
+.admin-settings-form input{
+  color:#39262d;
+  font-weight:600;
+}
+.admin-save-button{
+  background:linear-gradient(110deg,#751332 0%,#a52b50 100%);
+  color:#fff;
+  font-weight:800;
+  letter-spacing:.55px;
+}
+.admin-order-heading strong,
+.admin-customer-card strong,
+.admin-review-top strong{
+  color:#5b1831;
+  font-weight:800;
+}
+.admin-order-heading>div>span,
+.admin-order-address,.admin-order-reference{
+  color:#78666b;
+  font-weight:500;
+}
+.admin-order-items,.admin-order-totals{
+  color:#543d45;
+  font-weight:600;
+}
+.admin-customer-card span{color:#79666c;font-weight:500}
+.admin-review-card>p{color:#4c3940;font-weight:500}
+.admin-review-author{color:#966b59;font-weight:700}
+.admin-settings-form h4{
+  color:#761b3b;
+  font-weight:700;
+}
+.admin-form-note{color:#816d72;font-weight:500}
+.admin-empty{color:#806c71;font-weight:600}
+.admin-message{font-weight:700}
+.admin-success{color:#326d45;background:#edf7ed}
+.admin-error{color:#a13b35;background:#fff0ed}
+@media(max-width:680px){
+  .admin-heading-copy h2{font-size:20px;font-weight:800}
+  .admin-stats span{font-size:6.5px;font-weight:800}
+  .admin-stats strong{font-size:17px;font-weight:800}
+  .admin-tabs button{font-weight:800}
+  .admin-section-heading h3,
+  .admin-management-section .admin-section-heading h3{font-weight:800}
+}
