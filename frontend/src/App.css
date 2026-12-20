@@ -281,3 +281,188 @@
 .assistant-disclaimer{padding:10px 15px 12px;color:var(--muted);font-size:7px;line-height:1.5}
 .mobile-account-link{display:none}
 @media(max-width:640px){.account-button{display:none}.admin-header-button span{display:none}.admin-header-button{padding:4px}.mobile-account-link{display:block;text-align:left;border:0;background:transparent;color:var(--ink);font-size:10px;letter-spacing:.8px;padding:14px 0;cursor:pointer}.account-modal{padding:34px 22px 24px}.assistant-launcher{right:13px;bottom:13px;height:44px}.assistant-panel{right:8px;bottom:8px;width:calc(100vw - 16px);height:min(600px,calc(100vh - 16px))}.payment-option{grid-template-columns:16px 1fr auto}}
+
+
+/* AUREL reference-inspired blush, burgundy and champagne storefront refresh */
+.site-shell {
+  --paper: #fff8f7;
+  --ink: #21151a;
+  --muted: #77666a;
+  --line: #eadcdd;
+  --gold: #a77b3d;
+  background: var(--paper);
+}
+.theme-dark { --paper:#171316; --ink:#f8edf0; --muted:#b9a9ad; --line:#3b3035; --gold:#d3ad72; }
+.announcement {
+  height: 36px;
+  padding: 0 5.2%;
+  background: #590d29;
+  color: #fff9f7;
+  font-size: 11px;
+  letter-spacing: .25px;
+  font-weight: 500;
+}
+.announcement-message { display:block; text-align:center; }
+.announcement-location {
+  right: 5.2%;
+  color: #fff4f1;
+  font-size: 10px;
+  letter-spacing: .45px;
+}
+.site-header {
+  height: 88px;
+  padding: 0 5.2%;
+  grid-template-columns: 1.15fr 1.6fr 1fr;
+  background: #fff8f7;
+  border-bottom: 1px solid #f0e3e4;
+}
+.theme-dark .site-header { background:#21191e; border-color:var(--line); }
+.wordmark {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  width:max-content;
+  padding-left:62px;
+  font-size:27px;
+  letter-spacing:-.7px;
+  color:#201619;
+}
+.theme-dark .wordmark { color:var(--ink); }
+.wordmark::before {
+  content:"A";
+  position:absolute;
+  left:0;
+  top:-18px;
+  color:#b78a4b;
+  font:italic 76px/.95 var(--serif);
+  text-shadow:1px 1px 0 #f4d7a6;
+}
+.wordmark small {
+  margin-top:7px;
+  text-align:center;
+  font-size:7px;
+  letter-spacing:4px;
+  color:#7b6668;
+}
+.main-nav { gap:25px; }
+.main-nav a {
+  padding:12px 19px;
+  border-radius:24px;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:0;
+}
+.main-nav a:first-child { background:#f8dfe3; color:#4f1028; }
+.main-nav a:hover { color:#8d173c; background:#f9e9eb; }
+.header-actions { gap:17px; }
+.icon-button { color:#21151a; }
+.theme-dark .icon-button { color:var(--ink); }
+.bag-count { background:#8b1538; width:17px; height:17px; font-size:9px; }
+.hero {
+  height:min(610px,56vw);
+  min-height:490px;
+  background:#f4c9c8;
+  color:#21151a;
+}
+.hero-photo { background-position:center 53%; }
+.hero-photo::after {
+  background:
+    linear-gradient(90deg,rgba(255,226,224,.92) 0%,rgba(255,220,220,.76) 35%,rgba(255,213,215,.16) 72%,rgba(112,18,48,.04) 100%),
+    linear-gradient(0deg,rgba(118,20,49,.08),transparent 45%);
+}
+.hero-content { left:7.8%; max-width:600px; }
+.hero-eyebrow { color:#321c22; font-size:11px; letter-spacing:2px; }
+.hero-eyebrow span { width:58px; background:#a77b3d; }
+.hero h1 {
+  color:#160f12;
+  font-size:clamp(64px,7.3vw,104px);
+  letter-spacing:-3.8px;
+  line-height:.96;
+  margin:22px 0 18px;
+}
+.hero h1 em { color:#8d1239; }
+.hero-content>p {
+  color:#39262c;
+  font-size:15px;
+  line-height:1.65;
+  max-width:440px;
+}
+.hero-cta {
+  background:#8c123a;
+  color:#fff;
+  border-radius:28px;
+  height:51px;
+  padding:0 28px;
+  letter-spacing:.6px;
+}
+.hero-cta:hover { background:#5b0d29; }
+.hero-footnote { color:#39262c; margin-top:30px; }
+.hero-line { background:#9b6e55; }
+.hero-side-note { color:#6d3444; }
+.service-strip {
+  min-height:91px;
+  height:auto;
+  padding:15px 6%;
+  display:grid;
+  grid-template-columns:repeat(7,auto);
+  justify-content:space-around;
+  gap:18px;
+  background:#fff8f7;
+  border-bottom:1px solid #eadcdd;
+  color:#21151a;
+  font-size:inherit;
+  letter-spacing:0;
+}
+.theme-dark .service-strip { background:#21191e; color:var(--ink); }
+.service-strip>span {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  color:#9b713d;
+}
+.service-strip>span>svg { width:29px; height:29px; stroke-width:1.5; }
+.service-copy { display:flex; flex-direction:column; gap:4px; color:var(--ink); }
+.service-copy strong { font-size:13px; font-weight:650; letter-spacing:0; }
+.service-copy small { font-size:11px; color:var(--muted); letter-spacing:0; }
+.service-strip>i { height:42px; background:#cdb89e; }
+.collection-section { padding-top:84px; }
+.section-heading h2 { color:var(--ink); }
+.category-section { background:#fff0ef; }
+.theme-dark .category-section { background:#20191d; }
+.button-outline { border-color:#d9c4c6; }
+.product-image-wrap { background:#f9eeee; }
+.product-tag { color:#761532; }
+@media (max-width: 900px) {
+  .site-header { grid-template-columns:auto 1fr auto; padding:0 4%; }
+  .wordmark { font-size:22px; padding-left:49px; }
+  .wordmark::before { font-size:62px; top:-13px; }
+  .main-nav { gap:8px; }
+  .main-nav a { padding:10px 12px; font-size:10px; }
+  .announcement-location { display:none; }
+  .service-strip { grid-template-columns:repeat(2,minmax(0,1fr)); justify-content:stretch; padding:18px 7%; }
+  .service-strip>i { display:none; }
+}
+@media (max-width: 640px) {
+  .announcement { height:34px; font-size:9px; padding:0 10px; }
+  .site-header { height:72px; grid-template-columns:34px 1fr auto; padding:0 16px; }
+  .wordmark { font-size:18px; padding-left:39px; }
+  .wordmark::before { font-size:51px; top:-10px; }
+  .wordmark small { font-size:6px; letter-spacing:2.8px; }
+  .header-actions { gap:8px; }
+  .header-actions .language-button,.header-actions .icon-button:nth-of-type(2) { display:none; }
+  .hero { min-height:520px; height:76vh; max-height:650px; }
+  .hero-photo::after {
+    background:linear-gradient(90deg,rgba(255,226,224,.94),rgba(255,220,220,.79) 62%,rgba(255,213,215,.28));
+  }
+  .hero-content { left:7%; right:7%; max-width:470px; }
+  .hero h1 { font-size:clamp(55px,14vw,78px); letter-spacing:-2.5px; }
+  .hero-content>p { font-size:13px; max-width:330px; }
+  .hero-eyebrow { font-size:9px; letter-spacing:1.4px; }
+  .hero-footnote { margin-top:25px; }
+  .hero-side-note { display:none; }
+  .service-strip { grid-template-columns:1fr 1fr; gap:16px 10px; }
+  .service-strip>span { gap:8px; }
+  .service-strip>span>svg { width:23px; height:23px; }
+  .service-copy strong { font-size:10px; }
+  .service-copy small { font-size:9px; }
+}
